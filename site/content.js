@@ -1,7 +1,7 @@
 /* Contenido del portafolio (ES/EN). Para actualizar el sitio, normalmente basta con editar este archivo.
    Reglas de contenido: sin nombres de clientes; cifras solo si están verificadas en el repositorio o informe de origen. */
 window.PD = {
-  updated: { es: 'oct. 2026', en: 'Oct 2026' },
+  updated: { es: 'dic. 2026', en: 'Dec 2026' },
   email: 'pabdus3000@gmail.com',
   links: { github: 'https://github.com/pabdus', linkedin: 'https://www.linkedin.com/in/pablo-alberto-duque-marin', cv: { es: 'Pablo_Duque_CV_ES.pdf', en: 'Pablo_Duque_CV_EN.pdf' } },
 
@@ -34,7 +34,7 @@ window.PD = {
       monNoteReal: 'Datos reales: conjunto clásico Tennessee Eastman procesado con tfmfdd, el paquete de mi TFM (PCA, 27 componentes, límites calibrados con datos reservados, salvo el F de T², que es paramétrico).', monExplore: 'Explorar las 21 fallas',
       monAriaReal: 'Carta de control T² con datos reales del Tennessee Eastman, {f}; límite {m} al 99 %: {u}; eje logarítmico.', monAriaOnset: 'La falla entra en la muestra 161.',
       evOpen: 'Ver el caso', monOpen: 'Ver el TFM',
-      workKicker: '01 — Trabajo', workTitle: 'Casos de estudio', workSub: 'Nueve proyectos con su problema, sus decisiones y su resultado; el último aún está en construcción. Los de clientes van sin nombres.', openCase: 'Ver caso',
+      workKicker: '01 — Trabajo', workTitle: 'Casos de estudio', workSub: 'Diez proyectos con su problema, sus decisiones y su resultado; los dos últimos aún están en construcción. Los de clientes van sin nombres.', openCase: 'Ver caso',
       skillsKicker: '02 — Competencias', skillsTitle: 'Competencias con evidencia', skillsSub: 'Las de evidencia más directa, cada una con dónde la apliqué. La marca indica el tipo de evidencia.',
       filterAria: 'Filtrar por tipo de evidencia', skMore: 'Ver las {n} técnicas', skLess: 'Ver solo las {n} principales', fAll: 'Todo', fPro: 'Producción', fInv: 'Proyecto propio', fPos: 'Posgrado', items: 'técnicas',
       stackTitle: 'Stack por función', stackSub: 'Nivel de uso real: producción, proyectos propios o formación.', lvPro: 'PRODUCCIÓN', lvInv: 'PROYECTOS', lvPos: 'FORMACIÓN',
@@ -78,7 +78,7 @@ window.PD = {
       monNoteReal: 'Real data: the classic Tennessee Eastman dataset processed with tfmfdd, my thesis package (PCA, 27 components, limits calibrated on held-out data, except the T² F limit, which is parametric).', monExplore: 'Explore all 21 faults',
       monAriaReal: 'T² control chart with real Tennessee Eastman data, {f}; {m} limit at 99%: {u}; log scale.', monAriaOnset: 'The fault starts at sample 161.',
       evOpen: 'See the case', monOpen: 'See the thesis',
-      workKicker: '01 — Work', workTitle: 'Case studies', workSub: 'Nine projects, each with its problem, decisions and outcome; the last one is still under construction. Client work is anonymised.', openCase: 'Open case',
+      workKicker: '01 — Work', workTitle: 'Case studies', workSub: 'Ten projects, each with its problem, decisions and outcome; the last two are still under construction. Client work is anonymised.', openCase: 'Open case',
       skillsKicker: '02 — Skills', skillsTitle: 'Skills, with evidence', skillsSub: 'Those with the most direct evidence, each with where I applied it. The tag shows the kind of evidence.',
       filterAria: 'Filter by evidence type', skMore: 'See all {n} techniques', skLess: 'Show only the top {n}', fAll: 'All', fPro: 'Production', fInv: 'Own project', fPos: 'Graduate', items: 'techniques',
       stackTitle: 'Stack by function', stackSub: 'Real level of use: production, own projects or coursework.', lvPro: 'PRODUCTION', lvInv: 'PROJECTS', lvPos: 'COURSEWORK',
@@ -192,6 +192,17 @@ window.PD = {
       results: { es: ['En zona rural, el 14,9 % de las personas de 15 años o más no sabe leer ni escribir, frente al 2,3 % en las cabeceras: 6,6 veces más (odds ratio 7,55).', 'Acueducto: Bogotá 99,5 % frente a Chocó 28,5 %.', 'Educación superior (25 años o más): brecha urbano-rural de 21,5 a 25,8 puntos en los cinco departamentos.'], en: ['In rural areas, 14.9% of people aged 15 and over cannot read or write, versus 2.3% in town centres: 6.6 times as many (odds ratio 7.55).', 'Piped water: Bogotá 99.5% versus Chocó 28.5%.', 'Higher education (aged 25+): an urban–rural gap of 21.5 to 25.8 points in all five departments.'] },
       tags: ['Prueba Z|Z-test', 'χ²', 'Regresión logística|Logistic regression', 'Plotly'], repo: 'https://github.com/pabdus/proyecto-01-desigualdad-colombia' },
 
+    { id: 'cartera', kicker: { es: 'Proyecto propio · fintech · 2026', en: 'Own project · fintech · 2026' }, status: 'building',
+      title: { es: 'Manejo Cartera: cobro en campo que funciona sin señal', en: 'Manejo Cartera: field collections that work offline' },
+      sum: { es: 'App móvil, panel web y servidor en un monorepo TypeScript, con sincronización sin conexión y un motor de dinero exacto.', en: 'Mobile app, web panel and server in a TypeScript monorepo, with offline sync and an exact money engine.' },
+      mv: '96,1 %|96.1%', ml: { es: 'puntaje de mutación del motor de dinero (Stryker, 2.605 mutantes)', en: 'mutation score of the money engine (Stryker, 2,605 mutants)' },
+      metrics: [['96,1 %|96.1%', { es: 'puntaje de mutación del motor de dinero (Stryker)', en: 'mutation score of the money engine (Stryker)' }], ['1.283|1,283', { es: 'archivos de prueba en el monorepo', en: 'test files in the monorepo' }], ['18', { es: 'decisiones de arquitectura registradas (ADR)', en: 'recorded architecture decisions (ADRs)' }], ['2', { es: 'plataformas móviles con la misma prioridad: iPhone y Android', en: 'mobile platforms with equal priority: iPhone and Android' }]],
+      problem: { es: 'Quien cobra cuotas en la calle necesita registrar cada pago al instante aunque no haya señal, y que el saldo dé exactamente lo mismo en el teléfono, en el panel y en el servidor.', en: 'Field collectors need to record every payment instantly even without signal, and the balance must be exactly the same on the phone, the panel and the server.' },
+      did: { es: 'Diseño y construyo, como único mantenedor y con agentes de Claude Code, un monorepo TypeScript: app móvil en Expo y React Native para iPhone y Android con base local cifrada (SQLCipher), panel web en React con Vite, API en Lambdas sobre PostgreSQL, sincronización con PowerSync e infraestructura en Terraform.', en: 'As the sole maintainer, working with Claude Code agents, I design and build a TypeScript monorepo: an Expo and React Native app for iPhone and Android with an encrypted local database (SQLCipher), a React and Vite web panel, a Lambda API on PostgreSQL, sync with PowerSync and infrastructure in Terraform.' },
+      decisions: { es: ['Dinero en enteros de la unidad mínima de cada moneda, nunca en coma flotante, y un solo motor determinista que calcula igual en el teléfono, el panel y el servidor.', 'El libro manda: los hechos son de solo inserción, corregir es reversar con motivo y los saldos se recalculan desde el libro.', 'La calle no espera la red: cada operación se guarda en el teléfono y sube sola; se baja con PowerSync y se sube con comandos idempotentes, aplicados exactamente una vez.', 'La IA solo consulta: herramientas tipadas de solo lectura que nunca calculan un saldo.', 'Moneda, festivos, documentos e idioma salen de la configuración por país, no del código.'], en: ['Money as integers of each currency’s minor unit, never floating point, and a single deterministic engine that computes the same on the phone, the panel and the server.', 'The ledger rules: facts are insert-only, a correction is a reversal with a reason, and balances are recomputed from the ledger.', 'The street does not wait for the network: every operation is saved on the phone and uploads by itself; data comes down with PowerSync and goes up as idempotent commands, applied exactly once.', 'AI only queries: typed, read-only tools that never calculate a balance.', 'Currency, holidays, documents and language come from per-country configuration, not from code.'] },
+      results: { es: ['Motor de dinero con un puntaje de mutación de 96,09 % en la corrida completa de Stryker del 1 de noviembre de 2026 (2.605 mutantes).', '1.283 archivos de prueba y 18 decisiones de arquitectura registradas.', 'MVP en construcción; el código es privado.'], en: ['Money engine with a 96.09% mutation score in the full Stryker run of 1 November 2026 (2,605 mutants).', '1,283 test files and 18 recorded architecture decisions.', 'MVP under construction; the code is private.'] },
+      tags: ['TypeScript', 'React Native', 'Expo', 'SQLCipher', 'PowerSync', 'PostgreSQL', 'Lambda', 'Terraform', 'Stryker'], local: true },
+
     { id: 'contable', kicker: { es: 'Prácticas · Softart · 2026', en: 'Internship · Softart · 2026' }, status: 'building',
       title: { es: 'Agente contable: el modelo redacta, el motor calcula', en: 'Accounting agent: the model drafts, the engine calculates' },
       sum: { es: 'MVP de declaración de renta (F-110 y formato 2516) a partir del balance de prueba, con cálculo determinista y aprobación humana.', en: 'Income-tax return MVP (Colombian forms F-110 and 2516) from a trial balance, with deterministic calculation and human approval.' },
@@ -249,7 +260,7 @@ window.PD = {
 
   /* Stack por función: [herramienta, nivel] */
   stack: [
-    [{ es: 'Lenguajes', en: 'Languages' }, [['Python', 'pro'], ['SQL', 'pro'], ['HCL · Terraform', 'pro'], ['R', 'pos']]],
+    [{ es: 'Lenguajes', en: 'Languages' }, [['Python', 'pro'], ['SQL', 'pro'], ['HCL · Terraform', 'pro'], ['TypeScript', 'inv'], ['R', 'pos']]],
     [{ es: 'IA generativa', en: 'Generative AI' }, [['Amazon Bedrock', 'pro'], ['Claude Sonnet / Haiku 4.5', 'pro'], ['Prompt Management', 'pro'], ['Knowledge Bases · S3 Vectors', 'pro'], ['Ollama · transformers', 'inv']]],
     [{ es: 'Documentos', en: 'Documents' }, [['Amazon Textract', 'pro'], ['pypdf · rapidfuzz', 'inv'], ['JSON Schema', 'inv']]],
     [{ es: 'ML y aprendizaje profundo', en: 'ML and deep learning' }, [['scikit-learn', 'inv'], ['XGBoost', 'inv'], ['PyTorch · CTGAN', 'inv'], ['Keras · TensorFlow', 'pos'], ['spaCy', 'pos']]],
