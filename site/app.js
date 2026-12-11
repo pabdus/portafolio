@@ -682,6 +682,21 @@
         VIZ.rgpd.raf = requestAnimationFrame(tick);
       }
     },
+    cartera: {
+      html: function () {
+        var es = S.lang === 'es';
+        var n = function (k, a, b, cls) { return '<div class="node ' + (cls || '') + '" data-step="' + k + '"><b>' + a + '</b><small>' + b + '</small></div>'; };
+        return '<div class="viz-pad"><div class="viz-top"><div><span class="big">' + (es ? '96,1 %' : '96.1%') + '</span><span class="mono-s">' + (es ? 'puntaje de mutación del motor de dinero · el saldo da igual en los tres lados' : 'mutation score of the money engine · the balance matches on all three sides') + '</span></div><button class="ghost" data-act="cartera">▶ ' + (es ? 'Recorrer el flujo' : 'Walk the flow') + '</button></div>' +
+          '<div class="flow">' + n(0, es ? 'Pago en la calle' : 'Payment in the field', es ? 'sin señal · base local cifrada' : 'no signal · encrypted local DB') + '<span class="arr" data-step="1">→</span>' + n(1, es ? 'Comando idempotente' : 'Idempotent command', es ? 'sube solo · exactamente una vez' : 'uploads by itself · exactly once') + '<span class="arr" data-step="2">→</span>' +
+          n(2, es ? 'Servidor' : 'Server', es ? 'PostgreSQL · libro de solo inserción' : 'PostgreSQL · insert-only ledger') + '<span class="arr" data-step="3">→</span>' + n(3, es ? 'Teléfonos y panel' : 'Phones and panel', es ? 'PowerSync baja solo sus rutas' : 'PowerSync syncs only their routes') + '</div>' +
+          '<div class="side">' + n(2, es ? 'Motor de dinero' : 'Money engine', es ? 'enteros por moneda · mismo cálculo en teléfono, panel y servidor' : 'integers per currency · same calculation on phone, panel and server', 'audit') + n(3, es ? 'IA' : 'AI', es ? 'solo consulta · nunca calcula un saldo' : 'queries only · never calculates a balance', 'llm') + '</div>' +
+          '<div class="viz-note">' + (es ? 'MVP en construcción · código privado · esquema ilustrativo' : 'MVP under construction · private code · illustrative schematic') + '</div></div>';
+      },
+      init: function (el) {
+        clearTimeout(VIZ.cartera.t); var step = -1;
+        (function next() { step++; $$('[data-step]', el).forEach(function (x) { var k = +x.getAttribute('data-step'); x.classList.toggle('lit', k <= step); x.classList.toggle('cur', k === step); }); if (step < 3) VIZ.cartera.t = setTimeout(next, RM ? 0 : 700); })();
+      }
+    },
     contable: {
       html: function () {
         var es = S.lang === 'es';
@@ -819,7 +834,7 @@
   function topModal() { return MODALS.length ? MODALS[MODALS.length - 1].el.id : null; }
 
   /* ---------- diálogo de caso ---------- */
-  function stopViz() { if (VIZ.tfm.stop) VIZ.tfm.stop(); cancelAnimationFrame(VIZ.soat.raf); cancelAnimationFrame(VIZ.rgpd.raf); clearTimeout(VIZ.cotejo.t); clearTimeout(VIZ.contable.t); }
+  function stopViz() { if (VIZ.tfm.stop) VIZ.tfm.stop(); cancelAnimationFrame(VIZ.soat.raf); cancelAnimationFrame(VIZ.rgpd.raf); clearTimeout(VIZ.cotejo.t); clearTimeout(VIZ.contable.t); clearTimeout(VIZ.cartera.t); }
   function renderCase() {
     var t = T(), c = D.cases[S.open], v = VIZ[c.id];
     var status = c.status ? '<span class="badge">' + esc(c.status === 'building' ? t.building : t.ongoing) + '</span>' : '';
@@ -987,7 +1002,7 @@
     var act = el.getAttribute('data-act');
     if (act) {
       var v = $('#viz');
-      if (act === 'soat' || act === 'rgpd' || act === 'cotejo' || act === 'contable') VIZ[act].init(v);
+      if (act === 'soat' || act === 'rgpd' || act === 'cotejo' || act === 'contable' || act === 'cartera') VIZ[act].init(v);
       // el visual se repinta: el foco vuelve al mismo interruptor
       if (act === 'clip') { VIZ.ctgan.clip = !VIZ.ctgan.clip; v.innerHTML = VIZ.ctgan.html(); refocus('[data-act="clip"]'); }
       if (act === 'cmp') { VIZ.smote.cmp = !VIZ.smote.cmp; v.innerHTML = VIZ.smote.html(); refocus('[data-act="cmp"]'); }
