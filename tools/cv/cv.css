@@ -75,21 +75,17 @@ p { margin: 0; }
 
 /* ---------- entradas (experiencia, formación, proyectos) ---------- */
 .entry { break-inside: avoid; margin: 0 0 4.2pt; }
-.line {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 14pt;
-}
-.line > :last-child { text-align: right; white-space: nowrap; flex-shrink: 0; }
 .what { font-weight: 600; }
 .when { font-variant-numeric: tabular-nums; }
 .sub { font-style: italic; color: var(--soft); font-size: 8.9pt; }
-.status { font-style: normal; font-size: 8.4pt; color: var(--accent); font-weight: 600; margin-left: 4pt; }
+.status { font-size: 8.4pt; color: var(--accent); font-weight: 600; }
 
-ul { margin: 1.5pt 0 0; padding-left: 12pt; }
-li { margin: 0 0 0.8pt; padding-left: 1pt; }
-li::marker { color: var(--soft); }
+/* La viñeta va como texto: la marca nativa de <li> sale dibujada en el PDF y el ATS no la ve. */
+ul { margin: 1.5pt 0 0; padding: 0; list-style: none; }
+li { margin: 0 0 0.8pt; padding-left: 11pt; text-indent: -8pt; }
+li::before { content: "•"; display: inline-block; width: 8pt; text-indent: 0; color: var(--soft); }
+.cases { font-size: 8.7pt; color: var(--soft); padding-left: 3pt; }
+.cases a { color: var(--ink); white-space: normal; }
 
 /* proyectos */
 .proj .what { font-weight: 600; }
@@ -97,6 +93,7 @@ li::marker { color: var(--soft); }
 .proj .link a { color: var(--ink); }
 .proj .body { margin-top: 0.3pt; }
 .proj .kicker { font-style: italic; color: var(--soft); }
+.proj .tags { color: var(--soft); }
 .proj .mv { font-weight: 700; color: var(--accent); }
 
 /* competencias */

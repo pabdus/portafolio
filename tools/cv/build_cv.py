@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generador del CV de Pablo Duque (ES y EN) a partir de site/content.js.
 
-El sitio y el CV listan exactamente los mismos proyectos, en el mismo orden: los casos, la
-trayectoria, el stack, los idiomas, el perfil y los enlaces se leen de window.PD (content.js).
+Todos los casos del sitio están en el CV, una sola vez: los que cv_extra.json asocia a un empleo se
+enlazan desde Experiencia y el resto va en Proyectos, en el orden del sitio. Los casos, la trayectoria, el stack, los idiomas, el perfil y los enlaces se leen de window.PD (content.js).
 Lo que solo existe en el CV (viñetas de cada empleo, ubicaciones, estado de cada estudio) está
 en cv_extra.json, y cada cifra de esas viñetas se comprueba contra content.js.
 
@@ -32,6 +32,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from urllib.parse import urljoin
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -131,6 +132,10 @@ def rel(p: Path):
 
 def short_url(u: str) -> str:
     return re.sub(r"^https?://(www\.)?", "", u).rstrip("/")
+
+
+def case_url(web: str, cid: str) -> str:
+    return f"{web.rstrip('/')}/#caso-{cid}"
 
 
 def norm_space(s: str) -> str:
@@ -238,17 +243,20 @@ def build_context(pd: dict, extra: dict, lang: str, phone: str = "") -> tuple[di
     w_over = match_overlay(work, extra["experience"], "experience")
     e_over = match_overlay(edu, extra["education"], "education")
 
-    case_ids = {c["id"] for c in pd["cases"]}
+    case_by_id = {c["id"]: c for c in pd["cases"]}
     referenced = set()
     experience = []
     for i, e in enumerate(work):
         o = w_over.get(i, {})
         if not o:
             warns.append(f"[{lang}] experiencia sin viñetas en cv_extra.json: {L(e[2], 'es')}")
+        case_links = []
         for cid in o.get("cases", []):
-            if cid not in case_ids:
+            if cid not in case_by_id:
                 errs.append(f"cv_extra.json: el caso «{cid}» no existe en PD.cases")
+                continue
             referenced.add(cid)
+            case_links.append({"href": case_url(hx["web"], cid), "text": L(case_by_id[cid]["title"], lang)})
         bullets = []
         for k, b in enumerate(o.get("bullets", [])):
             txt = L(b, lang)
@@ -260,19 +268,22 @@ def build_context(pd: dict, extra: dict, lang: str, phone: str = "") -> tuple[di
             "org": L(o["org"], lang) if o.get("org") else L(e[3], lang),
             "location": L(o.get("location"), lang) if o.get("location") else "",
             "bullets": bullets,
+            "cases": case_links,
         })
     for c in pd["cases"]:
         if c.get("priv") and c["id"] not in referenced:
             warns.append(f"[{lang}] el caso profesional «{c['id']}» no tiene viñetas en ninguna experiencia")
 
-    # Proyectos: EXACTAMENTE PD.cases, en el mismo orden.
+    # Proyectos: los casos que no están ya en Experiencia, en el orden de PD.cases.
     projects = []
     for c in pd["cases"]:
-        links = [{"href": f"{hx['web'].rstrip('/')}/#caso-{c['id']}", "text": labels["case"]}]
+        if c["id"] in referenced:
+            continue
+        links = [{"href": case_url(hx["web"], c["id"]), "text": labels["case"]}]
         if c.get("repo"):
             links.append({"href": c["repo"], "text": short_url(c["repo"])})
         if c.get("demo"):
-            links.append({"href": c["demo"], "text": labels["demo"]})
+            links.append({"href": urljoin(hx["web"], c["demo"]), "text": labels["demo"]})
         if c.get("lab"):
             links.append({"href": hx["web"].rstrip("/") + c["lab"]["href"], "text": labels["lab"]})
         if not (c.get("repo") or c.get("demo")):
@@ -283,6 +294,7 @@ def build_context(pd: dict, extra: dict, lang: str, phone: str = "") -> tuple[di
         projects.append({
             "id": c["id"], "title": L(c["title"], lang), "kicker": L(c["kicker"], lang), "status": status,
             "mv": L(c["mv"], lang), "ml": L(c["ml"], lang).rstrip("."), "sum": L(c["sum"], lang), "links": links,
+            "tags": [L(t, lang) for t in c.get("tags", [])],
         })
 
     # Formación: entradas 'e' de PD.timeline + estado de cv_extra.json.
@@ -312,7 +324,7 @@ def build_context(pd: dict, extra: dict, lang: str, phone: str = "") -> tuple[di
         "lang": lang, "labels": labels, "h": head, "profile": profile,
         "experience": experience, "projects": projects, "education": education, "skills": skills,
         "skills_intro": ui["stackSub"], "languages": ui["rcLangs"],
-        "projects_intro": labels["projects_intro"].format(n=len(projects)),
+        "projects_intro": labels["projects_intro"],
         "footer": labels["footer"].format(updated=L(pd["updated"], lang)),
         "css": CSS.read_text(encoding="utf-8"),
     }
@@ -365,7 +377,7 @@ def set_metadata(src: Path, dst: Path, ctx: dict, keywords: str) -> None:
     doc.close()
 
 
-def verify_pdf(pdf: Path, pd: dict, lang: str, html: str | None = None, allow_phone: bool = False) -> tuple[list[str], dict]:
+def verify_pdf(pdf: Path, pd: dict, extra: dict, lang: str, html: str | None = None, allow_phone: bool = False) -> tuple[list[str], dict]:
     import pymupdf
     errs: list[str] = []
     tag = f"[{lang}] {pdf.name}"
@@ -394,12 +406,16 @@ def verify_pdf(pdf: Path, pd: dict, lang: str, html: str | None = None, allow_ph
     for m in must:
         if norm_space(m) not in text:
             errs.append(f"{tag}: falta «{m}»")
-    case_urls = tuple(f"https://pabloduque.dev/#caso-{c['id']}" for c in pd["cases"])
+    case_urls = tuple(case_url("https://pabloduque.dev", c["id"]) for c in pd["cases"])
     for u in ("mailto:" + pd["email"], "https://pabloduque.dev", pd["links"]["github"], pd["links"]["linkedin"], *case_urls):
         if not any(x.rstrip("/") == u.rstrip("/") for x in uris):
             errs.append(f"{tag}: falta el enlace {u}")
+    for u in uris:
+        if not re.match(r"https://|mailto:", u):
+            errs.append(f"{tag}: enlace que no funciona fuera del sitio: «{u}»")
 
-    # Proyectos: todos los títulos de PD.cases, en el mismo orden.
+    # Casos: todos los títulos, una sola vez; los de Proyectos, en el orden de PD.cases.
+    in_jobs = {cid for o in extra["experience"] for cid in o.get("cases", [])}
     last, found = -1, 0
     for c in pd["cases"]:
         t = norm_space(L(c["title"], lang))
@@ -408,6 +424,10 @@ def verify_pdf(pdf: Path, pd: dict, lang: str, html: str | None = None, allow_ph
             errs.append(f"{tag}: falta el caso «{t}»")
             continue
         found += 1
+        if text.count(t) > 1:
+            errs.append(f"{tag}: el caso «{t}» sale repetido")
+        if c["id"] in in_jobs:
+            continue
         if pos < last:
             errs.append(f"{tag}: el caso «{t}» está fuera del orden de content.js")
         last = pos
@@ -461,7 +481,7 @@ def main() -> int:
 
     if args.check:
         for lang in LANGS:
-            errs, info = verify_pdf(OUT_PDF[lang], pd, lang)
+            errs, info = verify_pdf(OUT_PDF[lang], pd, extra, lang)
             all_errs += errs
             print(f"[{lang}] {OUT_PDF[lang].name}: {info}")
         if LEGACY_PDF.read_bytes() != OUT_PDF["en"].read_bytes():
@@ -489,7 +509,7 @@ def main() -> int:
                 print(f"aviso: [{lang}] no cabe en {MAX_PAGES} páginas con {fs} pt; pruebo más pequeño")
             set_metadata(raw_pdf, final_pdf, ctx, ", ".join(pd.get("summaryStack", [])))
             raw_pdf.unlink()
-            verrs, info = verify_pdf(final_pdf, pd, lang, html, allow_phone=args.privado)
+            verrs, info = verify_pdf(final_pdf, pd, extra, lang, html, allow_phone=args.privado)
             info["font_pt"] = ctx["fs"]
             all_errs += errs + verrs
             built[lang] = final_pdf
