@@ -319,7 +319,7 @@ window.PD = {
 
   /* Trayectoria: [años, tipo (w = trabajo, e = formación), cargo, organización · detalle] */
   timeline: [
-    ['jun. – dic. 2026|Jun – Dec 2026', 'w', 'Ingeniero de pipelines de IA e infraestructura (prácticas)|AI pipeline & infrastructure engineer (internship)', 'Softart · prácticas del máster: extracurriculares jun.–jul. y curriculares sep.–dic. 2026|Softart · master’s internship: Jun–Jul (extracurricular) and Sep–Dec 2026 (curricular)'],
+    ['may. – dic. 2026|May – Dec 2026', 'w', 'Ingeniero de pipelines de IA e infraestructura (prácticas)|AI pipeline & infrastructure engineer (internship)', 'Softart · incluye las prácticas del máster: extracurriculares jun.–jul. y curriculares sep.–dic. 2026|Softart · includes the master’s internship: Jun–Jul (extracurricular) and Sep–Dec 2026 (curricular)'],
     ['jul. – ago. 2026|Jul – Aug 2026', 'w', 'Ingeniero de infraestructura en la nube|Cloud infrastructure engineer', 'Contrato independiente, aparte de las prácticas · asistente fiscal llevado a la UE por RGPD: migración verificada en 9 días|Freelance contract, separate from the internship · tax assistant moved to the EU for GDPR: migration verified in 9 days'],
     ['2026 – feb. 2027|2026 – Feb 2027', 'e', 'Máster Universitario en Inteligencia Artificial|MSc in Artificial Intelligence', 'UNIR (España, en línea) · TFM en detección de fallos industriales|UNIR (Spain, online) · thesis on industrial fault detection'],
     ['2025 – hoy|2025 – now', 'e', 'Maestría en Estadística Aplicada|MSc in Applied Statistics', 'Universidad Cuauhtémoc (México, en línea) · en curso|Universidad Cuauhtémoc (Mexico, online) · in progress'],
