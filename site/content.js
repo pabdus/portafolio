@@ -1,7 +1,7 @@
 /* Contenido del portafolio (ES/EN). Para actualizar el sitio, normalmente basta con editar este archivo.
    Reglas de contenido: sin nombres de clientes; cifras solo si están verificadas en el repositorio o informe de origen. */
 window.PD = {
-  updated: { es: 'oct. 2026', en: 'Oct 2026' },
+  updated: { es: 'dic. 2026', en: 'Dec 2026' },
   email: 'pabdus3000@gmail.com',
   links: { github: 'https://github.com/pabdus', linkedin: 'https://www.linkedin.com/in/pablo-alberto-duque-marin', cv: { es: 'Pablo_Duque_CV_ES.pdf', en: 'Pablo_Duque_CV_EN.pdf' } },
 
@@ -116,11 +116,11 @@ window.PD = {
       tags: ['Bedrock Converse', 'Claude', 'Prompt Management', 'Textract', 'EventBridge', 'DynamoDB', 'SQS', 'Terraform', 'React'], priv: true },
 
     { id: 'rgpd', kicker: { es: 'Contrato independiente · SaaS fiscal · España · jul.–ago. 2026', en: 'Freelance contract · tax SaaS · Spain · Jul–Aug 2026' },
-      title: { es: 'Migración de un asistente fiscal con RAG a Frankfurt por RGPD', en: 'Moving a RAG tax assistant to Frankfurt for GDPR' },
+      title: { es: 'Migración de un asistente fiscal con RAG a Fráncfort por RGPD', en: 'Moving a RAG tax assistant to Frankfurt for GDPR' },
       sum: { es: 'Terraform modular y multirregión, agentes Bedrock actualizados y paso de Aurora pgvector a S3 Vectors.', en: 'Modular, multi-region Terraform, upgraded Bedrock agents and a move from Aurora pgvector to S3 Vectors.' },
       mv: '9 días|9 days', ml: { es: 'del diagnóstico a la migración completa y verificada en Fráncfort', en: 'from diagnosis to a complete, verified migration in Frankfurt' },
       metrics: [['9 días|9 days', { es: 'del diagnóstico a la migración verificada en Fráncfort', en: 'from diagnosis to a verified migration in Frankfurt' }], ['UE|EU', { es: 'datos y modelos dentro de la Unión Europea', en: 'data and models inside the European Union' }], ['131', { es: 'recursos AWS en Terraform; el código coincide con lo desplegado', en: 'AWS resources in Terraform; the code matches what is deployed' }], ['2', { es: 'modelos al final de su vida, sustituidos por Sonnet 4.5 y Haiku 4.5', en: 'end-of-life models, replaced with Sonnet 4.5 and Haiku 4.5' }]],
-      problem: { es: 'Un asistente fiscal con RAG, montado a mano en us-east-1, tenía que pasar a Frankfurt para cumplir el RGPD, y sus dos modelos generativos habían llegado a fin de vida.', en: 'A hand-built RAG tax assistant in us-east-1 had to move to Frankfurt for GDPR, and both of its generative models had reached end of life.' },
+      problem: { es: 'Un asistente fiscal con RAG, montado a mano en us-east-1, tenía que pasar a Fráncfort para cumplir el RGPD, y sus dos modelos generativos habían llegado a fin de vida.', en: 'A hand-built RAG tax assistant in us-east-1 had to move to Frankfurt for GDPR, and both of its generative models had reached end of life.' },
       did: { es: 'Audité la cuenta, reorganicé la infraestructura en Terraform modular y multirregión (9 módulos, estado aislado por entorno), devolví el servicio a producción con Claude Sonnet 4.5 y Haiku 4.5 en perfiles de inferencia europeos y migré el almacén vectorial a S3 Vectors.', en: 'I audited the account, reorganised the infrastructure as modular, multi-region Terraform (9 modules, isolated state per environment), brought the service back to production on Claude Sonnet 4.5 and Haiku 4.5 through EU inference profiles, and moved the vector store to S3 Vectors.' },
       decisions: { es: ['Estado remoto aislado por región y entorno.', 'Almacén vectorial: de Aurora pgvector a S3 Vectors.', 'Perfiles de inferencia europeos para mantener los datos en la UE.'], en: ['Remote state isolated per region and environment.', 'Vector store: from Aurora pgvector to S3 Vectors.', 'EU inference profiles to keep data in the EU.'] },
       results: { es: ['Migración completa y verificada en Fráncfort en 9 días desde el diagnóstico (21–29 jul.); el último ajuste, el paso a S3 Vectors, llegó el 7 ago.', 'Los defectos ligados a la región que aparecieron tras el corte (nombres de recursos fijados a la región de origen) se corrigieron y verificaron el mismo día.', 'Datos y modelos dentro de la UE, como exige el RGPD.', '131 recursos bajo Terraform y un plan sin diferencias: el código describe exactamente lo desplegado.'], en: ['Migration complete and verified in Frankfurt within 9 days of the diagnosis (21–29 Jul); the last change, the move to S3 Vectors, landed on 7 Aug.', 'Region-related defects that surfaced after the cutover (resource names pinned to the source region) were fixed and verified the same day.', 'Data and models inside the EU, as GDPR requires.', '131 resources under Terraform and a zero-diff plan: the code describes exactly what is deployed.'] },
@@ -161,7 +161,7 @@ window.PD = {
 
     { id: 'ctgan', kicker: { es: 'Investigación · UCI Adult · 2026', en: 'Research · UCI Adult · 2026' },
       title: { es: 'Evaluación crítica de CTGAN', en: 'A critical evaluation of CTGAN' },
-      sum: { es: 'Wasserstein y JSD daban buenos resultados mientras el 62 % de los valores generados era imposible.', en: 'Wasserstein and JSD looked good while 62% of the generated values were impossible.' },
+      sum: { es: 'Wasserstein y JSD daban buenos resultados; un recorte de una línea lo corrigió sin perder utilidad.', en: 'Wasserstein and JSD looked good; a one-line clip fixed it without losing utility.' },
       mv: '62 %|62%', ml: { es: 'valores imposibles con métricas favorables', en: 'impossible values, favourable metrics' },
       metrics: [['62 %', { es: 'valores imposibles', en: 'impossible values' }], ['1', { es: 'línea de recorte para corregirlo', en: 'line of clipping to fix it' }], ['0,852 → 0,663|0.852 → 0.663', { es: 'AUC del ataque de pertenencia', en: 'membership-attack AUC' }]],
       problem: { es: '¿Los datos sintéticos de CTGAN sobre el censo UCI Adult son fieles, útiles y seguros?', en: 'Is CTGAN synthetic data for UCI Adult faithful, useful and safe?' },
@@ -250,9 +250,9 @@ window.PD = {
   /* Stack por función: [herramienta, nivel] */
   stack: [
     [{ es: 'Lenguajes', en: 'Languages' }, [['Python', 'pro'], ['SQL', 'pro'], ['HCL · Terraform', 'pro'], ['R', 'pos']]],
-    [{ es: 'IA generativa', en: 'Generative AI' }, [['Amazon Bedrock', 'pro'], ['Claude Sonnet / Haiku 4.5', 'pro'], ['Prompt Management', 'pro'], ['Knowledge Bases · S3 Vectors', 'pro'], ['Ollama · transformers', 'inv']]],
+    [{ es: 'IA generativa y LLM', en: 'Generative AI and LLMs' }, [['Amazon Bedrock (API Converse)|Amazon Bedrock (Converse API)', 'pro'], ['Claude Sonnet / Haiku 4.5', 'pro'], ['Prompt Management', 'pro'], ['Knowledge Bases · S3 Vectors', 'pro'], ['Ollama · transformers', 'inv']]],
     [{ es: 'Documentos', en: 'Documents' }, [['Amazon Textract', 'pro'], ['pypdf · rapidfuzz', 'inv'], ['JSON Schema', 'inv']]],
-    [{ es: 'ML y aprendizaje profundo', en: 'ML and deep learning' }, [['scikit-learn', 'inv'], ['XGBoost', 'inv'], ['PyTorch · CTGAN', 'inv'], ['Keras · TensorFlow', 'pos'], ['spaCy', 'pos']]],
+    [{ es: 'Machine learning y aprendizaje profundo', en: 'Machine learning and deep learning' }, [['scikit-learn', 'inv'], ['XGBoost', 'inv'], ['PyTorch · CTGAN', 'inv'], ['Keras · TensorFlow', 'pos'], ['spaCy', 'pos']]],
     [{ es: 'Estadística', en: 'Statistics' }, [['SciPy', 'inv'], ['statsmodels', 'pos'], ['R survey', 'pos']]],
     [{ es: 'Datos', en: 'Data' }, [['pandas · NumPy', 'pro'], ['DynamoDB', 'pro'], ['PostgreSQL · MySQL', 'pro'], ['Parquet', 'inv']]],
     [{ es: 'Nube AWS', en: 'AWS cloud' }, [['Lambda', 'pro'], ['EventBridge · SQS · SES', 'pro'], ['S3 · CloudFront · Route 53', 'pro'], ['Cognito · AppSync · Amplify', 'pro']]],
@@ -308,7 +308,7 @@ window.PD = {
 
   /* Trayectoria: [años, tipo (w = trabajo, e = formación), cargo, organización · detalle] */
   timeline: [
-    ['jun. 2026 – hoy|Jun 2026 – now', 'w', 'Ingeniero de pipelines de IA e infraestructura (prácticas)|AI pipeline & infrastructure engineer (internship)', 'Softart · prácticas del máster: extracurriculares jun.–jul. y curriculares sep.–dic. 2026|Softart · master’s internship: Jun–Jul (extracurricular) and Sep–Dec 2026 (curricular)'],
+    ['jun. – dic. 2026|Jun – Dec 2026', 'w', 'Ingeniero de pipelines de IA e infraestructura (prácticas)|AI pipeline & infrastructure engineer (internship)', 'Softart · prácticas del máster: extracurriculares jun.–jul. y curriculares sep.–dic. 2026|Softart · master’s internship: Jun–Jul (extracurricular) and Sep–Dec 2026 (curricular)'],
     ['jul. – ago. 2026|Jul – Aug 2026', 'w', 'Ingeniero de infraestructura en la nube|Cloud infrastructure engineer', 'Contrato independiente, aparte de las prácticas · asistente fiscal llevado a la UE por RGPD: migración verificada en 9 días|Freelance contract, separate from the internship · tax assistant moved to the EU for GDPR: migration verified in 9 days'],
     ['2026 – feb. 2027|2026 – Feb 2027', 'e', 'Máster Universitario en Inteligencia Artificial|MSc in Artificial Intelligence', 'UNIR (España, en línea) · TFM en detección de fallos industriales|UNIR (Spain, online) · thesis on industrial fault detection'],
     ['2025 – hoy|2025 – now', 'e', 'Maestría en Estadística Aplicada|MSc in Applied Statistics', 'Universidad Cuauhtémoc (México, en línea) · en curso|Universidad Cuauhtémoc (Mexico, online) · in progress'],

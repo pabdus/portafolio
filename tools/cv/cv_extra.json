@@ -23,12 +23,14 @@
    "skills": "Competencias",
    "languages": "Idiomas",
    "present": "actualidad",
-   "projects_intro": "Los mismos {n} casos que en pabloduque.dev, en el mismo orden; los de clientes van sin nombres.",
+   "projects_intro": "Proyectos propios e investigación. Los casos de clientes están en Experiencia, sin nombres.",
    "demo": "demo en vivo",
    "footer": "Pablo Alberto Duque Marín · CV · actualizado {updated}",
    "portfolio": "Portafolio",
    "portfolio_note": "casos de estudio, demos y laboratorios con datos reales",
    "case": "ver caso",
+   "cases": "Caso completo",
+   "tech": "Tecnologías",
    "lab": "laboratorio"
   },
   "en": {
@@ -41,12 +43,14 @@
    "skills": "Skills",
    "languages": "Languages",
    "present": "present",
-   "projects_intro": "The same {n} case studies as on pabloduque.dev, in the same order; client work is anonymised.",
+   "projects_intro": "Own projects and research. Client case studies are under Experience, anonymised.",
    "demo": "live demo",
    "footer": "Pablo Alberto Duque Marín · CV · updated {updated}",
    "portfolio": "Portfolio",
    "portfolio_note": "case studies, demos and labs on real data",
    "case": "case study",
+   "cases": "Full case study",
+   "tech": "Technologies",
    "lab": "lab"
   }
  },
@@ -67,8 +71,8 @@
      "src": [
       "cases.soat"
      ],
-     "es": "Responsable del backend y del pipeline de IA que lleva una reclamación del SOAT a un análisis listo para el abogado en una mediana de 28 s desde la asignación del caso (18 corridas de prueba), para un cliente del sector legal (Colombia). También desarrollé el frontend en React.",
-     "en": "Responsible for the backend and the AI pipeline that takes a traffic-insurance (SOAT) claim to an analysis ready for the lawyer a median of 28 s after the case is assigned (18 test runs), for a legal-sector client (Colombia). I also developed the React front end."
+     "es": "Responsable del backend y del pipeline de IA de un sistema para un cliente del sector legal, y autor de su frontend en React: de la reclamación del SOAT al análisis listo en una mediana de 28 s desde la asignación (18 corridas de prueba).",
+     "en": "Responsible for the backend and AI pipeline of a legal-sector client’s system, and developer of its React front end: from a traffic-insurance (SOAT) claim to a finished analysis a median of 28 s after assignment (18 test runs)."
     },
     {
      "src": [
@@ -81,15 +85,15 @@
      "src": [
       "cases.soat"
      ],
-     "es": "Rama de póliza con Amazon Textract y reglas deterministas, sin LLM a propósito: extraer no es interpretar. Rama médica con Claude por la API Converse de Bedrock y criterios versionados en Prompt Management; cada caso se resume en 10 hechos con su cita textual.",
-     "en": "Policy branch with Amazon Textract and deterministic rules, with no LLM on purpose: extraction is not interpretation. Medical branch with Claude through Bedrock’s Converse API and criteria versioned in Prompt Management; each case is summarised in 10 facts, each with its verbatim citation."
+     "es": "Rama de póliza con Amazon Textract y reglas deterministas, sin LLM a propósito. Rama médica con Claude por la API Converse de Bedrock y criterios versionados en Prompt Management; resume cada caso en 10 hechos con su cita textual.",
+     "en": "Policy branch with Amazon Textract and deterministic rules, with no LLM on purpose. Medical branch with Claude through Bedrock’s Converse API and criteria versioned in Prompt Management; summarises each case in 10 facts with verbatim citations."
     },
     {
      "src": [
       "cases.soat"
      ],
-     "es": "Regla determinista que manda a revisión humana los casos cuya historia clínica no muestra un nexo claro con el accidente, conservando la respuesta original del modelo. Recomendé no mostrar la «confianza» del modelo: se agrupaba en 95, 85 y 0 sin escala definida.",
-     "en": "A deterministic rule sends to human review any case whose medical record shows no clear link to the accident, keeping the model’s original answer. Advised against displaying the model’s “confidence”: it clustered at 95, 85 and 0 with no defined scale."
+     "es": "Regla determinista que manda a revisión humana los casos sin nexo claro con el accidente y conserva la respuesta del modelo. Recomendé no mostrar su «confianza»: se agrupaba en 95, 85 y 0 sin escala definida.",
+     "en": "A deterministic rule sends cases with no clear link to the accident to human review, keeping the model’s answer. Advised against displaying its “confidence”: it clustered at 95, 85 and 0 with no defined scale."
     },
     {
      "src": [
@@ -103,8 +107,8 @@
      "src": [
       "cases.contable"
      ],
-     "es": "Agente contable (en construcción): arquitectura de un MVP de declaración de renta (F-110 y formato 2516) en el que el LLM nunca calcula cifras declarables: motor determinista en Python con aritmética Decimal, RAG solo para explicar y aprobación humana obligatoria. Diseño de 27 historias, 20 decisiones y 11 diagramas, e incremento 0 terminado, con 79 pruebas y CI en verde.",
-     "en": "Accounting agent (under construction): architecture of an income-tax return MVP (Colombian forms F-110 and 2516) in which the LLM never calculates declarable figures: a deterministic Python engine with Decimal arithmetic, RAG only to explain, and mandatory human approval. Design of 27 stories, 20 decisions and 11 diagrams, and increment 0 done, with 79 tests and green CI."
+     "es": "Agente contable (en construcción): arquitectura de un MVP de declaración de renta en el que el LLM nunca calcula: motor determinista en Python, RAG solo para explicar y aprobación humana. Incremento 0 terminado, con 79 pruebas y CI en verde.",
+     "en": "Accounting agent (under construction): architecture of an income-tax return MVP in which the LLM never calculates: a deterministic Python engine, RAG only to explain, and human approval. Increment 0 done, with 79 tests and green CI."
     }
    ]
   },
@@ -128,8 +132,8 @@
      "src": [
       "cases.rgpd"
      ],
-     "es": "Migré a Frankfurt, por el RGPD, un asistente fiscal con RAG montado a mano en us-east-1: migración completa y verificada en Fráncfort en 9 días desde el diagnóstico (21–29 jul.); los defectos ligados a la región tras el corte se corrigieron el mismo día.",
-     "en": "Moved a hand-built RAG tax assistant from us-east-1 to Frankfurt for GDPR: migration complete and verified in Frankfurt within 9 days of the diagnosis (21–29 Jul); region-related defects after the cutover were fixed the same day."
+     "es": "Migré de us-east-1 a Fráncfort, por el RGPD, un asistente fiscal con RAG montado a mano: migración completa y verificada en 9 días desde el diagnóstico; los defectos ligados a la región se corrigieron el mismo día.",
+     "en": "Moved a hand-built RAG tax assistant from us-east-1 to Frankfurt for GDPR: migration complete and verified within 9 days of the diagnosis; region-related defects were fixed the same day."
     },
     {
      "src": [
@@ -234,8 +238,8 @@
   {
    "match": "Compensar",
    "status": {
-    "es": "En curso",
-    "en": "In progress"
+    "es": "En curso, 5.º semestre",
+    "en": "In progress, 5th semester"
    },
    "src": "timeline"
   },

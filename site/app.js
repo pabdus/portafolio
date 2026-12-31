@@ -667,7 +667,7 @@
           '<svg viewBox="0 0 600 210" class="arc" role="img" aria-label="us-east-1 → eu-central-1"><path class="arc-base" d="M80 170 Q300 -30 520 170" fill="none" stroke-width="2" stroke-dasharray="4 6"></path>' +
           '<path id="rgpd-path" class="arc-go" d="M80 170 Q300 -30 520 170" fill="none" stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"></path>' +
           '<circle id="rgpd-dot" class="arc-dot" cx="80" cy="170" r="6"></circle><circle class="arc-from" cx="80" cy="170" r="9" fill="none"></circle><circle class="arc-to" cx="520" cy="170" r="9" fill="none"></circle>' +
-          '<text class="arc-t1" x="80" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">us-east-1</text><text class="arc-t2" x="520" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">eu-central-1 · Frankfurt</text></svg>' +
+          '<text class="arc-t1" x="80" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">us-east-1</text><text class="arc-t2" x="520" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13">eu-central-1 · ' + (es ? 'Fráncfort' : 'Frankfurt') + '</text></svg>' +
           '<div id="rgpd-done" class="term">$ terraform plan → ' + (es ? 'sin diferencias' : 'no changes') + '</div></div>';
       },
       init: function (el) {

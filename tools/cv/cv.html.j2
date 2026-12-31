@@ -34,18 +34,30 @@ body { font-size: {{ fs }}pt; }
   <p>{{ profile }}</p>
 </section>
 
+<section id="competencias" class="skills">
+  <h2>{{ labels.skills }}</h2>
+  <p class="intro">{{ skills_intro }}</p>
+  {%- for g in skills %}
+  <p><b>{{ g.name }}:</b> {% for lv in g.levels %}{% if not loop.first %}; {% endif %}{{ lv.tools | join(', ') }} <span class="lv">({{ lv.label }})</span>{% endfor %}</p>
+  {%- endfor %}
+</section>
+
 <section id="experiencia">
   <h2>{{ labels.experience }}</h2>
   {%- for e in experience %}
   <div class="entry">
-    <div class="line"><span class="what">{{ e.role }}</span><span class="when">{{ e.years }}</span></div>
-    <div class="line sub"><span>{{ e.org }}</span><span>{{ e.location }}</span></div>
+    {#- Fecha y lugar en la misma línea de texto: a la derecha, un ATS los separa de su cargo. #}
+    <p><span class="what">{{ e.role }}</span> | <span class="when">{{ e.years }}</span></p>
+    <p class="sub">{{ e.org }}{% if e.location %} | {{ e.location }}{% endif %}</p>
     {%- if e.bullets %}
     <ul>
       {%- for b in e.bullets %}
       <li>{{ b }}</li>
       {%- endfor %}
     </ul>
+    {%- endif %}
+    {%- if e.cases %}
+    <p class="cases">{{ labels.cases }}: {% for c in e.cases %}{% if not loop.first %} · {% endif %}<a href="{{ c.href }}">{{ c.text }}</a>{% endfor %}</p>
     {%- endif %}
   </div>
   {%- endfor %}
@@ -56,10 +68,10 @@ body { font-size: {{ fs }}pt; }
   <p class="intro">{{ projects_intro }}</p>
   {%- for p in projects %}
   <div class="entry proj">
-    <div class="line"><span class="what">{{ p.title }}{% if p.status %}<span class="status">{{ p.status }}</span>{% endif %}</span><span class="link">
+    <p><span class="what">{{ p.title }}</span>{% if p.status %} <span class="status">({{ p.status }})</span>{% endif %} | <span class="link">
       {%- for l in p.links %}{% if not loop.first %} · {% endif %}{% if l.href %}<a href="{{ l.href }}">{{ l.text }}</a>{% else %}{{ l.text }}{% endif %}{% endfor -%}
-    </span></div>
-    <p class="body"><span class="kicker">{{ p.kicker }}.</span> <span class="mv">{{ p.mv }}</span> {{ p.ml }}. {{ p.sum }}</p>
+    </span></p>
+    <p class="body"><span class="kicker">{{ p.kicker }}.</span> <span class="mv">{{ p.mv }}</span> {{ p.ml }}. {{ p.sum }}{% if p.tags %} <span class="tags">{{ labels.tech }}: {{ p.tags | join(', ') }}.</span>{% endif %}</p>
   </div>
   {%- endfor %}
 </section>
@@ -68,17 +80,9 @@ body { font-size: {{ fs }}pt; }
   <h2>{{ labels.education }}</h2>
   {%- for e in education %}
   <div class="entry">
-    <div class="line"><span class="what">{{ e.title }}</span><span class="when">{{ e.years }}</span></div>
-    <div class="line sub"><span>{{ e.detail }}</span><span>{{ e.status }}</span></div>
+    <p><span class="what">{{ e.title }}</span> | <span class="when">{{ e.years }}</span></p>
+    <p class="sub">{{ e.detail }}{% if e.status %} | {{ e.status }}{% endif %}</p>
   </div>
-  {%- endfor %}
-</section>
-
-<section id="competencias" class="skills">
-  <h2>{{ labels.skills }}</h2>
-  <p class="intro">{{ skills_intro }}</p>
-  {%- for g in skills %}
-  <p><b>{{ g.name }}:</b> {% for lv in g.levels %}{% if not loop.first %}; {% endif %}{{ lv.tools | join(', ') }} <span class="lv">({{ lv.label }})</span>{% endfor %}</p>
   {%- endfor %}
 </section>
 
